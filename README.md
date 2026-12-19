@@ -66,10 +66,10 @@ git update-index --skip-worktree App/appsettings.json
 
 ## Testes
 
-Não precisam de banco de dados:
+Não precisam de banco de dados, mas precisam do SDK do .NET 10:
 
 ```powershell
-dotnet run --project Testes
+dotnet test Testes
 ```
 
 ## Onde está cada coisa
