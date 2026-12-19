@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -25,42 +25,13 @@
 
 <body>
     @*--------HEADER--------*@
-    <header class="d-flex justify-content-around align-items-center">
+    <header class="topo d-flex align-items-center px-3">
         
         @*BOTÃO ABRIR MENU LATERAL*@
-        <a class="btn btn-primary open-menu" href="#" role="button">
+        <a class="open-menu" href="#" role="button">
             <i class="fas fa-align-left"></i> <span>Menu</span>
         </a>
-
-       
-        <h3><a asp-controller="Dashboard" asp-action="Index">Logo</a></h3>
-
-        @*MENU USUARIO*@
-        <div class="dropdown">
-            <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
-                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
-                </svg>
-            </a>
-
-            <div class="dropdown-menu dropdown-menu-right menu-usuario" aria-labelledby="dropdownMenuLink">
-                <h5 class="texto-comum-menu-usuario">Olá</h5>
-                <h4 class="nome-usuario">Administrador</h4>
-                
-
-                @*Linha divisorio no menu do usuário*@
-                <div class="dropdown-divider"></div>
-
-                @*Links do menu do usuário*@
-                <a class="dropdown-item texto-comum-menu-usuario" href="#">Trocar Administrador</a>
-                <a class="dropdown-item texto-comum-menu-usuario" href="#">Alterar meu Dados</a>
-                <a class="dropdown-item texto-comum-menu-usuario" href="#">Gerar link de acesso temporário</a>
-                <a class="dropdown-item texto-comum-menu-usuario" href="#">Sair do ERP</a>
-            </div>
-        </div>
-
-
+        <span class="titulo-topo">@ViewData["Title"]</span>
     </header>
     @*--------END-HEADER--------*@
 
@@ -72,29 +43,9 @@
 					<i class="fas fa-arrow-left"></i>
 				</div>
 				
-				<div class="logo">
-                    @*Colocar imagem como logo*@
-                    @*<h3><a href="index.html">Bootstrap 4 Template with Sidebar Menu</a></h3>*@
-
-                    @*Apenas o nome como logo*@
-			        <h3>Administrador</h3>
-				</div>
-				
-				<ul class="list-unstyled menu-elements">
-
-                    @*CONFIGURAÇÃO DO MENU - Etiquetas*@
-                    <li>
-                        <a href="#etiquetaSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">Etiquetas</a>
-                        <ul class="collapse list-unstyled" id="etiquetaSubmenu">                            
-                            <li><a asp-controller="Etiquetas" asp-action="Index">Etiqueta</a>
-                            <li />
-                            <li><a asp-controller="Etiquetas" asp-action="ListModels">Lista Modelos</a>
-                            <li />
-                            <li><a asp-controller="Etiquetas" asp-action="NewModel">Adicionar Modelo</a>
-                            <li />
-                        </ul>
-                    </li>
-
+				<ul class="list-unstyled menu-elements mt-5">
+                    <li><a asp-controller="FilaAtendimento" asp-action="Index">Fila de Atendimento</a></li>
+                    <li><a asp-controller="Resumo" asp-action="Index">Resumo do dia</a></li>
 				</ul>
 			</nav>
             @*--------END-SIDEBAR--------*@
@@ -103,7 +54,7 @@
 			<div class="content">
 	
                 <!-- A classe "container-fluid" ajusta o conteudo da tela em 100% idependente da resolução-->
-				<div class="container">
+				<div class="@(ViewData["Largura"] ?? "container")">
 					<main role="main" class="pb-3">
 						@RenderBody()
 					</main>
@@ -121,5 +72,6 @@
     <script src="~/js/scripts.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

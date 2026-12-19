@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <!-- Só pelos atributos de FilaSenha; nenhum teste abre conexão. -->
+    <PackageReference Include="MongoDB.Driver" Version="2.18.0" />
+  </ItemGroup>
+
+  <!-- Os arquivos da fila são incluídos direto: compilar os testes não mexe no App em execução. -->
+  <ItemGroup>
+    <Compile Include="..\App\Models\Brasilia.cs" />
+    <Compile Include="..\App\Models\FilaSenha.cs" />
+    <Compile Include="..\App\Models\IFilaDeSenhas.cs" />
+    <Compile Include="..\App\Models\FilaEmMemoria.cs" />
+  </ItemGroup>
+
+</Project>

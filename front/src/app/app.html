@@ -1,0 +1,125 @@
+<app-aviso />
+
+@if (!guiche()) {
+  <section class="escolha-guiche">
+    <h2>Escolha o seu guichê</h2>
+    <p class="dica">Os acesos estão livres. Nos ocupados aparece a senha em atendimento.</p>
+
+    <div class="balcao">
+      @for (n of guiches; track n) {
+        @let senha = ocupados()?.get(n);
+        <button type="button" (click)="escolher(n)" [class.livre]="ocupados() && !senha"
+          [attr.data-tipo]="senha?.charAt(0)"
+          [attr.aria-label]="'Guichê ' + n + (senha ? ', ocupado, atendendo ' + senha : ocupados() ? ', livre' : '')">
+          <svg viewBox="0 0 200 230" aria-hidden="true">
+            <circle class="halo" cx="100" cy="30" r="28" />
+            <circle class="lampada" cx="100" cy="30" r="15" />
+            <rect class="vidro" x="22" y="62" width="156" height="112" rx="14" />
+            @if (senha) {
+              <text class="senha" x="100" y="132">{{ senha }}</text>
+            } @else if (ocupados()) {
+              <text class="aviso-livre" x="100" y="129">Livre</text>
+            }
+            <rect class="tampo" x="0" y="168" width="200" height="14" />
+            <rect class="frente" x="0" y="182" width="200" height="48" />
+            <text class="placa" x="100" y="215">Guichê {{ n }}</text>
+          </svg>
+        </button>
+      }
+    </div>
+  </section>
+} @else {
+  <div class="guiche-atual">
+    <strong>Guichê {{ guiche() }}</strong>
+    <button type="button" class="link" (click)="escolher(null)" [disabled]="ocupado() || atual()">
+      Trocar
+    </button>
+  </div>
+
+  <div class="colunas">
+    <section class="atendimento" aria-label="Em atendimento">
+      @if (atual(); as senha) {
+        <svg class="bilhete" viewBox="0 0 360 440" [attr.data-tipo]="senha.tipo" role="img"
+          [attr.aria-label]="'Em atendimento: senha ' + senha.numero + ', ' + tipos[senha.tipo]">
+          <path class="papel" d="M20 10 H340 V292 A16 16 0 0 0 340 324 V420
+            l-20 14 -20 -14 -20 14 -20 -14 -20 14 -20 -14 -20 14 -20 -14
+            -20 14 -20 -14 -20 14 -20 -14 -20 14 -20 -14 -20 14 -20 -14
+            V324 A16 16 0 0 0 20 292 Z" />
+          <rect class="faixa" x="20" y="10" width="320" height="66" />
+          <text class="servico" x="180" y="55">{{ tipos[senha.tipo] }}</text>
+          <!-- sem nome, o número desce para o meio do espaço -->
+          <text class="numero" x="180" [attr.y]="senha.nome ? 192 : 212">{{ senha.numero }}</text>
+          @if (senha.nome) {
+            <text class="quem" x="180" y="236">{{ senha.nome }}</text>
+          }
+          <text class="legenda" x="180" y="270">{{ senha.chamadas }}ª chamada</text>
+          <line class="picote" x1="44" y1="308" x2="316" y2="308" />
+          <text class="legenda" x="180" y="342">EM ATENDIMENTO</text>
+          <text class="relogio" x="180" y="398">{{ tempo() }}</text>
+        </svg>
+      } @else {
+        <div class="vaga">
+          <p>Ninguém em atendimento</p>
+          @if (esperando().length) {
+            <p class="dica">Aperte <kbd>Espaço</kbd> para chamar</p>
+          }
+        </div>
+      }
+
+      <div class="acoes">
+        <button type="button" class="principal" (click)="agir('proxima')" [disabled]="!pode('proxima')">
+          Chamar próxima <kbd>Espaço</kbd>
+        </button>
+        <button type="button" (click)="agir('rechamar')" [disabled]="!pode('rechamar')">
+          Chamar de novo <kbd>R</kbd>
+        </button>
+        <button type="button" (click)="agir('encerrar')" [disabled]="!pode('encerrar')">
+          Encerrar <kbd>E</kbd>
+        </button>
+      </div>
+    </section>
+
+    <section class="fila" aria-label="Fila">
+      <h2>Na fila <span>{{ esperando().length }}</span></h2>
+
+      @if (esperando().length) {
+        <ol>
+          @for (senha of esperando(); track senha.numero) {
+            <li [attr.data-numero]="senha.numero" [attr.data-tipo]="senha.tipo">
+              <strong>{{ senha.numero }}</strong>
+              <span class="quem">
+                {{ senha.nome ?? tipos[senha.tipo] }}
+                @if (senha.nome) {
+                  <small>{{ tipos[senha.tipo] }}</small>
+                }
+              </span>
+              <span class="espera" [class.longa]="senha.esperaSegundos >= longa">
+                {{ haQuanto(senha.esperaSegundos) }}
+              </span>
+            </li>
+          }
+        </ol>
+      } @else if (carregado()) {
+        <div class="vazia">
+          <!-- três cadeiras livres e uma planta -->
+          <svg viewBox="0 0 320 170" aria-hidden="true">
+            <path d="M14 152 H306" />
+            @for (x of [40, 112, 184]; track x) {
+              <g [attr.transform]="'translate(' + x + ' 0)'">
+                <rect x="6" y="54" width="48" height="46" rx="10" />
+                <path d="M0 112 H60 M10 112 V152 M50 112 V152 M14 100 V112 M46 100 V112" />
+              </g>
+            }
+            <path d="M266 152 L260 122 H292 L286 152 M276 122 V84" />
+            <path class="folha" d="M276 104 C254 102 250 86 252 78 C268 78 276 90 276 104 Z
+              M276 92 C276 72 288 62 300 62 C302 78 292 90 276 92 Z" />
+          </svg>
+          <p>Fila vazia</p>
+          <p class="dica">Novas senhas aparecem aqui sozinhas.</p>
+        </div>
+      } @else {
+        <p class="dica">Carregando…</p>
+      }
+    </section>
+  </div>
+}

@@ -1,0 +1,47 @@
+<main aria-live="assertive">
+  <!-- track pelo id: cada chamada recria o bilhete e a animação recomeça -->
+  @for (chamada of chamadas().slice(0, 1); track chamada.id) {
+    <svg class="bilhete" viewBox="0 0 1000 600" role="img"
+      [attr.aria-label]="'Senha ' + chamada.numero + ', guichê ' + chamada.guiche">
+      <path class="papel" d="M40 10 H960 A30 30 0 0 0 990 40 V150 A30 30 0 0 0 990 210 V560
+        A30 30 0 0 0 960 590 H40 A30 30 0 0 0 10 560 V210 A30 30 0 0 0 10 150 V40
+        A30 30 0 0 0 40 10 Z" />
+      <text class="servico" x="500" y="128">{{ tipos[tipo(chamada.numero)] }}</text>
+      <line class="picote" x1="70" y1="180" x2="930" y2="180" />
+      <!-- largura fixa: o número nunca passa da borda do bilhete -->
+      <text class="numero" x="500" y="506" textLength="870" lengthAdjust="spacingAndGlyphs">
+        {{ chamada.numero }}
+      </text>
+    </svg>
+
+    <p class="guiche">
+      <svg class="seta" viewBox="0 0 160 100" aria-hidden="true">
+        <path d="M0 35 H90 V5 L158 50 L90 95 V65 H0 Z" />
+      </svg>
+      Guichê {{ chamada.guiche }}
+    </p>
+  } @empty {
+    <p class="aguardando">Aguardando a primeira chamada</p>
+  }
+</main>
+
+<aside>
+  <p class="hora">{{ hora() }}</p>
+  <p class="data">{{ data() }}</p>
+
+  <h2>Últimas chamadas</h2>
+  <ul>
+    @for (chamada of chamadas().slice(1); track chamada.numero) {
+      <li [attr.data-tipo]="tipo(chamada.numero)">
+        <strong>{{ chamada.numero }}</strong>
+        <span>Guichê {{ chamada.guiche }}</span>
+      </li>
+    }
+  </ul>
+
+  @if (!somAtivo()) {
+    <button type="button" (click)="ativarSom()">Ativar som</button>
+  }
+</aside>
+
+<app-aviso />

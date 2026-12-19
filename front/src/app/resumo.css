@@ -1,0 +1,79 @@
+/* Computador: tudo na altura da janela. Celular: uma seção abaixo da outra. */
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  height: calc(100vh - 56px - 1.75rem);
+  min-height: 32rem;
+  margin-top: 0.75rem;
+  color: #1c2433;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+app-aviso { position: absolute; } /* não ocupa lugar na grade */
+
+[data-tipo='A'] { --cor: #2459c4; }
+[data-tipo='C'] { --cor: #1f7a45; }
+[data-tipo='P'] { --cor: #b35309; }
+
+section { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 0.75rem 1rem; border-radius: 16px; background: #f4f1ea; }
+h2 { margin: 0; font-size: 1.3rem; font-weight: 800; }
+p, figure { margin: 0; }
+text { text-anchor: middle; fill: #1c2433; font-weight: 800; }
+
+.cabecalho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.legenda { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; padding: 0; list-style: none; font-weight: 600; }
+.legenda i { display: inline-block; width: 1.5rem; border-radius: 4px; background: var(--cor); color: #fff; font-style: normal; text-align: center; }
+
+.pilhas { display: flex; flex: 1; justify-content: center; gap: 0.5rem; min-height: 0; padding-top: 0.5rem; }
+figure { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; max-width: 8rem; }
+figure svg { flex: 1; width: 100%; min-height: 0; }
+figcaption { padding-top: 0.25rem; border-top: 3px solid #1c2433; font-weight: 800; text-align: center; }
+.bilhete rect { fill: var(--cor); }
+.bilhete circle { fill: #f4f1ea; }
+.bilhete text { fill: #fff; font-size: 15px; }
+.total { font-size: 28px; }
+.bilhete { animation: cair 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes cair { from { opacity: 0; transform: translateY(-60px); } }
+
+.espera { align-items: center; text-align: center; }
+.espera svg { flex: 1; width: 100%; min-height: 6rem; }
+.data { color: #5b6577; font-size: 0.9rem; }
+.data::first-letter { text-transform: uppercase; }
+.mostrador { fill: #fff; stroke: #2459c4; stroke-width: 7; }
+.fatia { fill: #2459c4; opacity: 0.25; animation: surgir 1.2s both; }
+.marca { stroke: #1c2433; stroke-width: 3; }
+.ponteiro { stroke: #2459c4; stroke-width: 6; stroke-linecap: round; animation: girar 1.2s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.eixo { fill: #2459c4; }
+@keyframes girar { from { transform: rotate(0deg); } }
+@keyframes surgir { from { opacity: 0; } }
+.grande { font-size: 3rem; font-weight: 800; line-height: 1.1; }
+.total-dia strong { font-size: 1.5rem; }
+
+.guiches { grid-column: 1 / -1; }
+.balcao { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 0.5rem; }
+.balcao svg { display: block; width: 100%; max-height: 24vh; animation: subir 0.6s both; }
+@keyframes subir { from { opacity: 0; transform: translateY(20px); } }
+.quantidade { fill: #8a92a3; font-size: 64px; }
+.atendeu .quantidade { fill: #1c2433; }
+.vidro { fill: #e6e8ee; stroke: #cfd5e1; stroke-width: 4; }
+.atendeu .vidro { fill: #fff8dc; stroke: #f0c94a; }
+.tampo { fill: #a9713f; }
+.frente { fill: #7c4f2a; }
+.placa { fill: #fff; font-size: 34px; }
+
+.sem-dados { align-self: center; margin: auto; color: #5b6577; }
+
+@media (max-width: 800px) {
+  :host { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; }
+  /* quatro pilhas por linha: os bilhetes ficam grandes o bastante para ler */
+  .pilhas { flex-wrap: wrap; justify-content: flex-start; gap: 1rem 0.5rem; }
+  figure { flex: 0 0 calc(25% - 0.4rem); }
+  figure svg { flex: none; height: auto; }
+  figcaption { font-size: 1.1rem; }
+  .espera svg { flex: none; height: 14rem; }
+  .balcao { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .balcao svg { max-height: none; }
+  .placa { font-size: 36px; }
+}

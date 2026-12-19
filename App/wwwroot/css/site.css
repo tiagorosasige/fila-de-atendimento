@@ -16,3 +16,24 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* Topo leve. O seletor mais específico vence o cinza !important de style.css. */
+header.topo {
+  gap: 1.25rem;
+  height: 56px !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e6e2d8;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+header.topo .open-menu {
+  color: #5b6577;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header.topo .titulo-topo {
+  color: #1c2433;
+  font-size: 1.15rem;
+  font-weight: 800;
+}

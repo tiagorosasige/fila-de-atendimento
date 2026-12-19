@@ -1,0 +1,91 @@
+@if (retirada(); as r) {
+  <main class="impressao" [attr.data-tipo]="r.tipo" aria-live="polite">
+    <svg class="impressora" viewBox="0 0 440 700" role="img"
+      [attr.aria-label]="'Senha ' + r.numero + ', ' + tipos[r.tipo] + '. ' + espera()">
+      <clipPath id="saida"><rect x="0" y="56" width="440" height="644" /></clipPath>
+
+      <g clip-path="url(#saida)">
+        <g class="bilhete">
+          <!-- papel com as duas mordidas do picote e a borda rasgada embaixo -->
+          <path class="papel" d="M60 50 H380 V470 A18 18 0 0 0 380 506 V650
+            l-20 16 -20 -16 -20 16 -20 -16 -20 16 -20 -16 -20 16 -20 -16
+            -20 16 -20 -16 -20 16 -20 -16 -20 16 -20 -16 -20 16 -20 -16
+            V506 A18 18 0 0 0 60 470 Z" />
+          <rect class="faixa" x="60" y="50" width="320" height="100" />
+          <text class="servico" x="220" y="120">{{ tipos[r.tipo] }}</text>
+
+          <text class="legenda" x="220" y="196">SUA SENHA</text>
+          <text class="numero" x="220" y="298">{{ r.numero }}</text>
+
+          <g transform="translate(220 388)">
+            <circle class="mostrador" r="62" />
+            @if (r.minutos) {
+              <path class="fatia" [attr.d]="fatia()" />
+            }
+            @for (grau of marcas; track grau) {
+              <line class="marca" y1="-55" y2="-47" [attr.transform]="'rotate(' + grau + ')'" />
+            }
+            <line class="ponteiro" y2="-44" [attr.transform]="'rotate(' + angulo() + ')'" />
+            <circle class="eixo" r="6" />
+          </g>
+
+          <line class="picote" x1="86" y1="488" x2="354" y2="488" />
+
+          <text class="legenda" x="220" y="534">ESPERA ESTIMADA</text>
+          <text class="espera" x="220" y="582">
+            {{ r.minutos ? r.minutos + ' min' : 'Você é o próximo' }}
+          </text>
+          <text class="legenda" x="220" y="626">Retirada às {{ r.hora }}</text>
+        </g>
+      </g>
+
+      <!-- boca da impressora -->
+      <rect class="corpo" x="20" y="10" width="400" height="52" rx="18" />
+      <rect class="fenda" x="48" y="44" width="344" height="12" rx="6" />
+      <circle class="luz" cx="388" cy="28" r="7" />
+    </svg>
+
+    <p class="instrucao">Anote ou fotografe a sua senha.</p>
+    <button type="button" class="concluir" (click)="concluir()">Concluir</button>
+  </main>
+} @else {
+  <main class="escolha">
+    <h1>Retire sua senha</h1>
+    <p class="instrucao">Toque no serviço que você precisa</p>
+
+    <div class="areas">
+      @for (tipo of opcoes; track tipo) {
+        <button type="button" class="area" [attr.data-tipo]="tipo" (click)="retirar(tipo)"
+          [disabled]="ocupado() || semConexao()">
+          <svg class="desenho" viewBox="0 0 120 120" aria-hidden="true">
+            @switch (tipo) {
+              @case ('A') {
+                <!-- balão de conversa -->
+                <path d="M20 22 H100 A10 10 0 0 1 110 32 V76 A10 10 0 0 1 100 86 H58 L32 106 V86 H20
+                  A10 10 0 0 1 10 76 V32 A10 10 0 0 1 20 22 Z" />
+                <path d="M34 54 h0.1 M60 54 h0.1 M86 54 h0.1" stroke-width="13" />
+              }
+              @case ('C') {
+                <!-- cédula e moeda -->
+                <rect x="8" y="24" width="92" height="56" rx="8" />
+                <circle cx="54" cy="52" r="13" />
+                <circle class="moeda" cx="90" cy="84" r="23" />
+                <path d="M97 76 H87 a4 4 0 0 0 0 8 h6 a4 4 0 0 1 0 8 H83 M90 71 V97" stroke-width="4" />
+              }
+              @case ('P') {
+                <!-- cadeira de rodas -->
+                <circle cx="52" cy="16" r="9" />
+                <path d="M52 36 V68 H82 L94 98 H106 M52 50 H76" />
+                <path d="M38 55 A28 28 0 1 0 77 92" />
+              }
+            }
+          </svg>
+          <span class="nome">{{ tipos[tipo] }}</span>
+          <span class="descricao">{{ descricoes[tipo] }}</span>
+        </button>
+      }
+    </div>
+  </main>
+}
+
+<app-aviso />

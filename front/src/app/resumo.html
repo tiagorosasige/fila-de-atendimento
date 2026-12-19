@@ -1,0 +1,80 @@
+<app-aviso />
+
+@if (dados(); as d) {
+  <section class="horas">
+    <div class="cabecalho">
+      <h2>Atendimentos por hora</h2>
+      <ul class="legenda">
+        @for (t of ordem; track t) {
+          <li [attr.data-tipo]="t"><i>{{ t }}</i> {{ tipos[t] }}</li>
+        }
+        @if (unidade() > 1) {
+          <li>cada bilhete = {{ unidade() }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="pilhas">
+      @for (h of horas(); track h.hora) {
+        <figure>
+          <svg [attr.viewBox]="'0 0 80 ' + h.altura" preserveAspectRatio="xMidYMax meet" role="img"
+            [attr.aria-label]="h.descricao">
+            <title>{{ h.descricao }}</title>
+            @for (b of h.bilhetes; track b.chave; let i = $index) {
+              <g class="bilhete" [attr.data-tipo]="b.tipo" [style.animation-delay.ms]="i * 90">
+                <rect x="6" [attr.y]="b.y" width="68" [attr.height]="b.altura" rx="3" />
+                <!-- picote: as duas mordidas do papel -->
+                <circle cx="6" [attr.cy]="b.y + b.altura / 2" r="4" />
+                <circle cx="74" [attr.cy]="b.y + b.altura / 2" r="4" />
+                @if (b.altura > 16) {
+                  <text x="40" [attr.y]="b.y + b.altura / 2 + 5">{{ b.tipo }}</text>
+                }
+              </g>
+            }
+            <text class="total" x="40" [attr.y]="h.topo">{{ h.quantidade }}</text>
+          </svg>
+          <figcaption>{{ h.hora }}h</figcaption>
+        </figure>
+      } @empty {
+        <p class="sem-dados">Nenhum atendimento ainda hoje.</p>
+      }
+    </div>
+  </section>
+
+  <section class="espera">
+    <p class="data">{{ data }} · Brasília</p>
+    <h2>Espera média</h2>
+    <svg viewBox="-70 -70 140 140" role="img"
+      [attr.aria-label]="'Espera média: ' + (d.total ? minutos() + ' minutos' : 'sem atendimentos')">
+      <circle class="mostrador" r="62" />
+      @if (minutos()) {
+        <path class="fatia" [attr.d]="fatia()" />
+      }
+      @for (grau of marcas; track grau) {
+        <line class="marca" y1="-55" y2="-47" [attr.transform]="'rotate(' + grau + ')'" />
+      }
+      <line class="ponteiro" y2="-44" [style.transform]="'rotate(' + angulo() + 'deg)'" />
+      <circle class="eixo" r="6" />
+    </svg>
+    <p class="grande">{{ d.total ? minutos() + ' min' : '—' }}</p>
+    <p class="total-dia"><strong>{{ d.total }}</strong> atendimentos hoje</p>
+  </section>
+
+  <section class="guiches">
+    <h2>Atendimentos por guichê</h2>
+    <div class="balcao">
+      @for (g of d.porGuiche; track g.guiche) {
+        <svg viewBox="0 0 200 250" role="img" [class.atendeu]="g.quantidade"
+          [attr.aria-label]="'Guichê ' + g.guiche + ': ' + g.quantidade + ' atendimentos'">
+          <text class="quantidade" x="100" y="62">{{ g.quantidade }}</text>
+          <rect class="vidro" x="22" y="82" width="156" height="112" rx="14" />
+          <rect class="tampo" x="0" y="188" width="200" height="14" />
+          <rect class="frente" x="0" y="202" width="200" height="48" />
+          <text class="placa" x="100" y="237">Guichê {{ g.guiche }}</text>
+        </svg>
+      }
+    </div>
+  </section>
+} @else {
+  <p class="sem-dados">Carregando…</p>
+}

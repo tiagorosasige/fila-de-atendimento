@@ -1,0 +1,151 @@
+:host {
+  display: block;
+  padding-top: 1rem;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-size: 1.15rem;
+  color: #1c2433;
+}
+
+[data-tipo='A'] { --cor: #2459c4; }
+[data-tipo='C'] { --cor: #1f7a45; }
+[data-tipo='P'] { --cor: #b35309; }
+
+h2 { margin: 0 0 0.75rem; font-size: 1.4rem; font-weight: 800; }
+p { margin: 0; }
+
+button {
+  border: 2px solid #cfd5e1;
+  border-radius: 12px;
+  background: #fff;
+  color: #1c2433;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+button:focus-visible { outline: 4px solid #1c2433; outline-offset: 2px; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+kbd {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.escolha-guiche { text-align: center; }
+
+.guiche-atual { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.75rem; }
+.link { border: 0; background: none; color: #2459c4; padding: 0; text-decoration: underline; }
+
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(20rem, 2fr) 3fr;
+  gap: 2rem;
+  /* cabe na janela: só a fila rola */
+  height: calc(100vh - 9rem);
+  min-height: 34rem;
+}
+
+@media (max-width: 800px) {
+  .colunas { grid-template-columns: 1fr; height: auto; }
+}
+
+.atendimento, .fila { display: flex; flex-direction: column; min-height: 0; }
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
+.acoes button { white-space: nowrap; padding-inline: 0.5rem; font-size: 1rem; }
+.acoes .principal { grid-column: span 2; font-size: 1.15rem; }
+.principal { padding: 1rem; border-color: #2459c4; background: #2459c4; color: #fff; }
+
+.bilhete, .vaga { flex: 1; min-height: 0; width: 100%; }
+.bilhete { position: relative; z-index: 5; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 16%)); }
+
+.vaga {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 3px dashed #cfd5e1;
+  border-radius: 16px;
+  box-sizing: border-box;
+  font-weight: 600;
+}
+
+.dica { color: #5b6577; font-weight: 400; }
+
+text { text-anchor: middle; fill: #1c2433; }
+.papel { fill: #fff; }
+.faixa { fill: var(--cor); }
+.servico { fill: #fff; font-size: 30px; font-weight: 800; }
+text.numero { fill: var(--cor); font-size: 100px; font-weight: 800; }
+text.quem { font-size: 26px; font-weight: 600; }
+.legenda { fill: #5b6577; font-size: 17px; font-weight: 600; }
+.relogio { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.picote { stroke: #9aa1ad; stroke-width: 4; stroke-dasharray: 2 11; stroke-linecap: round; }
+
+ol { list-style: none; margin: 0; padding: 0 0.25rem 0 0; overflow-y: auto; }
+
+li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: #fff;
+  border: 1px solid #e6e2d8;
+  border-left: 10px solid var(--cor);
+  border-radius: 10px;
+}
+
+li strong { color: var(--cor); font-size: 1.6rem; font-weight: 800; }
+.quem small { display: block; color: var(--cor); font-size: 0.8em; font-weight: 600; }
+.espera { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.longa { padding: 0.2rem 0.6rem; border-radius: 999px; background: #fde8e8; color: #9b1c1c; font-weight: 800; }
+
+.vazia { text-align: center; font-weight: 600; }
+.vazia svg {
+  width: min(100%, 26rem);
+  fill: none;
+  stroke: #9aa1ad;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vazia .folha { fill: #cfe8d8; stroke: #1f7a45; }
+
+/* balcão: os tampos se encostam e formam uma bancada em cada fileira */
+.balcao {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 13rem));
+  justify-content: center;
+  row-gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.balcao button { border: 0; border-radius: 0; background: none; padding: 0; }
+.balcao button:hover .vidro { stroke: #1c2433; }
+.balcao svg { display: block; width: 100%; }
+.balcao text { fill: #5b6577; }
+
+.halo { fill: none; }
+.lampada { fill: #c3c8d2; }
+.vidro { fill: #e6e8ee; stroke: #cfd5e1; stroke-width: 4; }
+.tampo { fill: #a9713f; }
+.frente { fill: #7c4f2a; }
+.balcao .placa { fill: #fff; font-size: 24px; font-weight: 800; }
+
+.livre .halo { fill: #ffe27a; opacity: 0.55; }
+.livre .lampada { fill: #ffc61a; }
+.livre .vidro { fill: #fff8dc; stroke: #f0c94a; }
+.balcao .aviso-livre { fill: #6b4e00; font-size: 32px; font-weight: 800; }
+
+[data-tipo] .vidro { fill: var(--cor); stroke: var(--cor); }
+.balcao .senha { fill: #fff; font-size: 48px; font-weight: 800; }
