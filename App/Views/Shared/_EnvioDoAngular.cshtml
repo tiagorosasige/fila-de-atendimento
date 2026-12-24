@@ -1,0 +1,16 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@* O modelo exige o código antifalsificação em todo envio. As telas em Angular usam fetch, então o código entra aqui,
+   antes de elas carregarem. *@
+<script>
+    (function () {
+        var buscar = window.fetch;
+        window.fetch = function (endereco, opcoes) {
+            if (opcoes && opcoes.method === 'POST' && String(endereco).indexOf('/api/fila/') === 0) {
+                opcoes = Object.assign({}, opcoes, {
+                    headers: Object.assign({}, opcoes.headers, { RequestVerificationToken: '@Antiforgery.GetAndStoreTokens(Context).RequestToken' })
+                });
+            }
+            return buscar.call(window, endereco, opcoes);
+        };
+    })();
+</script>

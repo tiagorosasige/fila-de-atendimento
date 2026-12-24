@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using MongoDB.Driver;
 
 namespace App.Models
@@ -7,7 +8,8 @@ namespace App.Models
     {
         private static readonly FilterDefinitionBuilder<FilaSenha> F = Builders<FilaSenha>.Filter;
         private static readonly UpdateDefinitionBuilder<FilaSenha> U = Builders<FilaSenha>.Update;
-        private static volatile bool _indiceCriado;
+        // Cada licença tem o seu banco: o índice é conferido uma vez em cada um.
+        private static readonly ConcurrentDictionary<string, bool> _indicesCriados = new();
 
         private readonly IMongoCollection<FilaSenha> _senhas;
 
@@ -147,7 +149,8 @@ namespace App.Models
         /// <summary>Um guichê só pode ter um atendimento aberto por dia.</summary>
         private async Task CriarIndice()
         {
-            if (_indiceCriado) return;
+            var banco = string.Join(",", _senhas.Database.Client.Settings.Servers) + "/" + _senhas.CollectionNamespace.FullName;
+            if (_indicesCriados.ContainsKey(banco)) return;
             await _senhas.Indexes.CreateOneAsync(new CreateIndexModel<FilaSenha>(
                 Builders<FilaSenha>.IndexKeys.Ascending(x => x.Dia).Ascending(x => x.Guiche),
                 new CreateIndexOptions<FilaSenha>
@@ -155,7 +158,7 @@ namespace App.Models
                     Unique = true,
                     PartialFilterExpression = F.Eq(x => x.Status, FilaSenha.Atendendo)
                 }));
-            _indiceCriado = true;
+            _indicesCriados[banco] = true;
         }
     }
 }

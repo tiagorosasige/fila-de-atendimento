@@ -6,7 +6,6 @@ using VendaERP.Core;
 using VendaERP.Core.Models;
 using RestSharp;
 using System.Net;
-using System.Web.WebPages.Html;
 using static System.Formats.Asn1.AsnWriter;
 using System.Runtime;
 using System;
@@ -30,7 +29,8 @@ namespace App.Controllers
         }
         public IActionResult IFoodAuth(string? clientId, string? clientSecret)
         {
-            if (!string.IsNullOrEmpty(clientId) && !string.IsNullOrEmpty(clientSecret))
+            // Só grava quando o formulário foi enviado (POST). Um link com os mesmos dados não troca a integração.
+            if (HttpMethods.IsPost(Request.Method) && !string.IsNullOrEmpty(clientId) && !string.IsNullOrEmpty(clientSecret))
             {
                 GetNewTokenIFood(clientId, clientSecret);
                 return Redirect("/Integracoes/IFoodList");

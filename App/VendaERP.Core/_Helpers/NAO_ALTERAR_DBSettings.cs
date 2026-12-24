@@ -8,7 +8,7 @@ namespace VendaERP.Core
 {
     /*PREZADO PARCEIRO, NÃO ALTERE NADA NESTA CLASSE. ELA SERA SUBSTITUIDA AUTOMATICAMENTE EM NOSSOS SERVIDORES*/
 
-    /* VOCE DEVE ALTERAR AS INFORMAÇÕES DE CONEXÃO COM O BANCO DE DADOS SOMENTE NO ARQUIVO appsettings.json
+    /* VOCE DEVE ALTERAR AS INFORMAÇÕES DE CONEXÃO COM O BANCO DE DADOS SOMENTE NO ARQUIVO appsettings.Local.json (COPIE O appsettings.Local.exemplo.json). ELE NAO VAI PARA O GIT NEM PARA O SERVIDOR
      
         OS DETALHES DA CONEXÃO VOCÊ IRÁ CAPTURAR DENTRO DO PAINEL DE PARCEIRO, UTILIZE UMA CONTA TESTE PARA PROGRAMAR
 
@@ -31,5 +31,8 @@ namespace VendaERP.Core
         public string DBPassword { get; set; } = null!;
 
         public string DBName { get; set; } = null!;
+
+        // Só no seu computador, e opcional: endereço da logomarca e das cores do parceiro.
+        public string? VisualUrl { get; set; }
     }
 }

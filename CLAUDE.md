@@ -3,14 +3,14 @@
 ## Regras
 
 - Trabalhe somente dentro desta pasta (`fila-de-atendimento`).
-- Não altere nada em `App/VendaERP.Core/`.
-- Em `App/Program.cs`, não altere as linhas de `DBSettings` e `DBAccess`.
-- Não abra o `appsettings.json` (nem a cópia em `App/bin/`).
+- Não altere nada em `App/VendaERP.Core/` (inclui `Security/`) nem o arquivo `App/GlobalData.cs`.
+- Em `App/Program.cs`, não altere as linhas de `DBSettings`, `ConexoesPorLicenca`, `DBAccess` e `LicencaMiddleware`.
+- Não abra o `appsettings.Local.json`. Cuidado com buscas que mostrem o conteúdo.
 - O app já está rodando com `dotnet watch` na porta 5210. Não inicie outra instância.
 
 ## Estrutura
 
-- `App/`: ASP.NET Core (.NET 6) com as telas Razor no modelo do Venda ERP e acesso ao MongoDB por `DBAccess`.
+- `App/`: ASP.NET Core (.NET 8) com as telas Razor no modelo do Venda ERP e acesso ao MongoDB por `DBAccess`.
 - `front/`: Angular, que cuida das telas.
 
 ## Integração
@@ -19,6 +19,7 @@
 - `npm run build` (em `front/`) grava em `App/wwwroot/front`, com nomes fixos (`main.js`, `styles.css`). Não edite esses arquivos à mão.
 - Para recompilar a cada alteração: `npm run watch`.
 - O Angular usa o JSON de `App/Controllers/FilaController.cs` (`/api/fila/...`).
+- Todo POST precisa do código antifalsificação. Tela que envia inclui `<partial name="_EnvioDoAngular" />` antes do `main.js`.
 - Fora do modo de exemplo, as senhas ficam na coleção `FilaSenha` do banco do ERP, via `DBAccess`. Regras em `App/Models/FilaDeSenhas.cs`.
 - Numeração recomeça todo dia. Senha repetida é barrada pelo `_id`; um atendimento por guichê, por índice único.
 - Em desenvolvimento com `DADOS_DE_EXEMPLO=1`, a fila fica só na memória (`App/Models/FilaEmMemoria.cs`) e não toca no banco. Fora disso, sempre o banco do ERP.

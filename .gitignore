@@ -365,3 +365,5 @@ FodyWeavers.xsd
 /front/node_modules/
 /front/.angular/
 /front/dist/
+# Conexao do banco de teste do parceiro: nunca vai para o Git
+appsettings.Local.json

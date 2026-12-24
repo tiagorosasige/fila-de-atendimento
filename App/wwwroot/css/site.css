@@ -1,3 +1,4 @@
+/* CSS do app. Carrega por último, então vale sobre o Bootstrap e sobre o layout. */
 html {
   font-size: 14px;
 }
@@ -8,32 +9,43 @@ html {
   }
 }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+  background: #fff;
 }
 
-/* Topo leve. O seletor mais específico vence o cinza !important de style.css. */
+/* Topo leve e claro, com 56px: a tela do resumo conta com essa altura. */
 header.topo {
   gap: 1.25rem;
-  height: 56px !important;
-  background: #fff !important;
+  height: 56px;
+  background: #fff;
   border-bottom: 1px solid #e6e2d8;
   font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
 }
 
-header.topo .open-menu {
-  color: #5b6577;
-  font-weight: 600;
-  text-decoration: none;
+header.topo .app-botao-menu {
+  --bs-btn-color: #5b6577;
+  --bs-btn-hover-color: #5b6577;
+  --bs-btn-active-color: #5b6577;
 }
 
 header.topo .titulo-topo {
   color: #1c2433;
   font-size: 1.15rem;
   font-weight: 800;
+}
+
+.app-corpo {
+  min-height: calc(100vh - 56px);
+}
+
+@media (min-width: 1200px) {
+  .app-menu .offcanvas-body {
+    top: 56px;
+    max-height: calc(100vh - 56px);
+  }
+}
+
+/* As telas já têm o próprio respiro em cima. */
+.app-tela.py-3 {
+  padding-top: 0 !important;
 }
