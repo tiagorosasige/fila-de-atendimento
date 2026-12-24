@@ -85,7 +85,7 @@ O primeiro commit é o modelo oficial e o segundo é a fila. A diferença entre 
 ## Colocar no ar
 
 1. No Painel do Parceiro, abra **Marketplace, Projetos** e crie o projeto. O nome só aceita letras, sem acento.
-2. Envie o código em um arquivo `.zip`.
+2. Envie o código em um arquivo `.zip` que leve só a pasta `App`, dentro de uma pasta com o nome do projeto, sem `bin`, `obj` e `appsettings.Local.json`. As outras pastas do repositório ficam de fora: a análise reprova o envio com outro arquivo de projeto além do `App.csproj`.
 3. Cadastre o aplicativo, com preço, descrição, imagens e lugar no menu.
 4. Aguarde a homologação, que leva até 24 horas.
 5. Inclua o aplicativo no plano e marque na licença do cliente.
