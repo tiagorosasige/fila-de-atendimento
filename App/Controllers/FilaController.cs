@@ -15,15 +15,18 @@ namespace App.Controllers
     {
         private readonly IFilaDeSenhas _fila;
 
-        public FilaController(IServiceProvider servicos, IWebHostEnvironment ambiente)
+        public FilaController(IServiceProvider servicos, IWebHostEnvironment ambiente, IConfiguration configuracao)
         {
-            var comExemplos = ambiente.IsDevelopment()
-                && Environment.GetEnvironmentVariable("DADOS_DE_EXEMPLO") == "1";
+            var comExemplos = ambiente.IsDevelopment() && configuracao["DADOS_DE_EXEMPLO"] == "1";
 
             // Com exemplos, o DBAccess nem é criado: nada toca no banco.
-            _fila = comExemplos
-                ? FilaEmMemoria.Instancia
-                : new FilaDeSenhas(servicos.GetRequiredService<DBAccess>().GetCollection<FilaSenha>("FilaSenha"));
+            if (comExemplos)
+            {
+                _fila = FilaEmMemoria.Instancia;
+                return;
+            }
+            var banco = servicos.GetRequiredService<DBAccess>();
+            _fila = new FilaDeSenhas(banco.GetCollection<FilaSenha>("FilaSenha"), banco.GetCollection<FilaContador>("FilaContador"));
         }
 
         public record Pedido(string Tipo);

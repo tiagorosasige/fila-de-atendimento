@@ -19,7 +19,7 @@ Fila com senha, guichê e painel na TV, que roda dentro do Venda ERP. Feita em A
 
 ![Resumo do dia](docs/4-resumo.png)
 
-A numeração recomeça todo dia, no horário de Brasília. O aplicativo grava as senhas em uma coleção própria (`FilaSenha`), e um índice único impede duas senhas iguais no mesmo dia.
+A numeração recomeça todo dia, no horário de Brasília. O aplicativo grava as senhas em uma coleção própria (`FilaSenha`), o último número de cada tipo em outra (`FilaContador`), e um índice único impede duas senhas iguais no mesmo dia.
 
 ## Os pedidos feitos ao Claude
 

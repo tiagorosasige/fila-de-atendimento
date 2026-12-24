@@ -16,10 +16,10 @@
 ## Integração
 
 - O Razor abre a página (`FilaAtendimentoController` e `Views/FilaAtendimento/Index.cshtml`), dentro do `_Layout.cshtml`, e o Angular desenha a tela em `<app-root>`.
-- `npm run build` (em `front/`) grava em `App/wwwroot/front`, com nomes fixos (`main.js`, `styles.css`). Não edite esses arquivos à mão.
+- `npm run build` (em `front/`) grava em `App/wwwroot/front`, com nomes fixos (`main.min.js`, `styles.css`). Não edite esses arquivos à mão.
 - Para recompilar a cada alteração: `npm run watch`.
 - O Angular usa o JSON de `App/Controllers/FilaController.cs` (`/api/fila/...`).
-- Todo POST precisa do código antifalsificação. Tela que envia inclui `<partial name="_EnvioDoAngular" />` antes do `main.js`.
+- Todo POST precisa do código antifalsificação. Tela que envia inclui `<partial name="_EnvioDoAngular" />` antes do `main.min.js`.
 - Fora do modo de exemplo, as senhas ficam na coleção `FilaSenha` do banco do ERP, via `DBAccess`. Regras em `App/Models/FilaDeSenhas.cs`.
 - Numeração recomeça todo dia. Senha repetida é barrada pelo `_id`; um atendimento por guichê, por índice único.
 - Em desenvolvimento com `DADOS_DE_EXEMPLO=1`, a fila fica só na memória (`App/Models/FilaEmMemoria.cs`) e não toca no banco. Fora disso, sempre o banco do ERP.

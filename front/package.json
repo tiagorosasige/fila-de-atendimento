@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && node -e \"const f=require('fs'),d='../App/wwwroot/front/';f.renameSync(d+'main.js',d+'main.min.js');if(f.existsSync(d+'index.html'))f.writeFileSync(d+'index.html',f.readFileSync(d+'index.html','utf8').replace('main.js','main.min.js'))\"",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
