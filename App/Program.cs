@@ -48,6 +48,16 @@ app.UseStaticFiles();
 if (!(app.Environment.IsDevelopment() && app.Configuration["DADOS_DE_EXEMPLO"] == "1"))
     app.UseMiddleware<LicencaMiddleware>();
 
+// No modo de exemplo nÃ£o hÃ¡ sessÃ£o para conferir: a conferÃªncia que o site.js faz antes de enviar um formulÃ¡rio
+// responde que estÃ¡ tudo certo. Fora desse modo, quem responde Ã© o LicencaController.
+if (app.Environment.IsDevelopment() && app.Configuration["DADOS_DE_EXEMPLO"] == "1")
+    app.Use((contexto, proximo) =>
+    {
+        if (!contexto.Request.Path.Equals("/Licenca/Sessao", StringComparison.OrdinalIgnoreCase)) return proximo(contexto);
+        contexto.Response.StatusCode = StatusCodes.Status204NoContent;
+        return Task.CompletedTask;
+    });
+
 app.UseRouting();
 
 app.UseAuthorization();
